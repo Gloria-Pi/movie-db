@@ -12,11 +12,13 @@ import Footer from "./components/Footer/Footer";
 
 function App() {
   return (
-    <>
+    <div className="Layout">
       <Navbar />
-      <Outlet />
+      <main className="Content">
+        <Outlet />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

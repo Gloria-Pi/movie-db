@@ -3,3 +3,11 @@
 body {
   @apply bg-gray-800;
 }
+
+.Layout {
+  @apply flex flex-col h-100;
+}
+
+.Content {
+  @apply flex flex-col grow;
+}

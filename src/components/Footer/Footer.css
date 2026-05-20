@@ -1,4 +1,17 @@
 @reference "../../index.css";
 
 .Footer {
+  @apply flex flex-col md:flex-row gap-3 items-center justify-around
+        w-full py-4 text-sm bg-slate-800 text-white/70
+        shrink-0 grow-0;
+
+  .divisor {
+    @apply h-8 w-px bg-white/20;
+  }
+  .footer-links {
+    @apply flex items-center gap-4;
+  }
+  .footer-link {
+    @apply hover:text-white transition-all;
+  }
 }
