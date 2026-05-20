@@ -1,4 +1,5 @@
 import Header from "../components/Header/Header";
+import TMoviesList from "../components/TMoviesList/TMoviesList";
 
 export default function HomePage() {
   return (
@@ -7,14 +8,7 @@ export default function HomePage() {
         title={"Movie Explorer"}
         description={"Il miglior sito di consultazione per film e serie TV"}
       />
-      <Header
-        title={"Movie Explorer"}
-        description={"Il miglior sito di consultazione per film e serie TV"}
-      />
-      <Header
-        title={"Movie Explorer"}
-        description={"Il miglior sito di consultazione per film e serie TV"}
-      />
+      <TMoviesList />
     </>
   );
 }

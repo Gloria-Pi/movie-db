@@ -1,0 +1,18 @@
+@reference "../../index.css";
+
+.Card {
+  @apply w-50 flex flex-col justify-between;
+
+  .poster {
+    @apply rounded-xl;
+  }
+
+  .metadata {
+  }
+  .title {
+    @apply text-zinc-200 font-bold mt-3;
+  }
+  .date {
+    @apply text-zinc-200 font-thin text-sm;
+  }
+}
