@@ -1,0 +1,15 @@
+@reference "../../index.css";
+
+.Header {
+  background-image: url("../../assets/movie-header.jpg");
+  @apply bg-gray-600 bg-blend-overlay
+          w-screen h-[40vh] pt-[10vh] pb-[10vh];
+
+  .title {
+    @apply text-zinc-100 text-3xl font-bold;
+  }
+
+  .description {
+    @apply text-zinc-100 text-xl font-semibold;
+  }
+}
