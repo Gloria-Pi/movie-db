@@ -8,15 +8,21 @@ import "./App.css";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import MoviesProvider from "./contexts/MoviesProvider";
+import { SearchContext } from "./contexts/SearchContext";
+import { useState } from "react";
 
 function App() {
+  const [searchParam, setSearchParam] = useState("");
+
   return (
     <div className="Layout">
       <Navbar />
       <main className="Content">
-        <MoviesProvider>
-          <Outlet />
-        </MoviesProvider>
+        <SearchContext value={{ searchParam, setSearchParam }}>
+          <MoviesProvider searchParam={searchParam}>
+            <Outlet />
+          </MoviesProvider>
+        </SearchContext>
       </main>
       <Footer />
     </div>

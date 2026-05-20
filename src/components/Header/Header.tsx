@@ -1,10 +1,22 @@
 import type HeaderProps from "./Header.models";
 import "./Header.css";
 import Searchbar from "../Searchbar/Searchbar";
+import { useContext } from "react";
+import { SearchContext } from "../../contexts/SearchContext";
 
 export default function Header({ title, description }: HeaderProps) {
   const handleSearch = () => {
     console.log("Stai cercando!");
+  };
+
+  const searchContext = useContext(SearchContext);
+
+  if (!searchContext) return null;
+
+  const { setSearchParam } = searchContext;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchParam(e.currentTarget.value);
   };
 
   return (
@@ -15,6 +27,7 @@ export default function Header({ title, description }: HeaderProps) {
         <Searchbar
           placeholder={"Cerca un film o una serie TV..."}
           buttonTxt={"Cerca"}
+          handleChange={handleChange}
           handleClick={handleSearch}
         />
       </div>

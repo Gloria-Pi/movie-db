@@ -1,6 +1,7 @@
 import { createContext, type ReactNode } from "react";
 
 export type MoviesProviderProps = {
+  searchParam: string;
   children: ReactNode;
 };
 

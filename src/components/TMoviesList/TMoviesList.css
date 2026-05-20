@@ -7,6 +7,9 @@
     @apply text-white text-3xl mb-5;
   }
 
+  .TMoviesList_msg {
+    @apply text-white text-xl;
+  }
   .TMoviesList_list {
     @apply grid gap-6;
     grid-template-columns: repeat(auto-fit, minmax(200px, 250px));

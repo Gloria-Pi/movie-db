@@ -3,12 +3,17 @@ import {
   MoviesContext,
   type MoviesProviderProps,
   type MovieType,
-} from "./moviesContext";
+} from "./MoviesContext";
 
-export default function MoviesProvider({ children }: MoviesProviderProps) {
+export default function MoviesProvider({
+  searchParam,
+  children,
+}: MoviesProviderProps) {
   const [fetchedMovies, setFetchedMovies] = useState<MovieType[]>([]);
 
   const KEY = "7adcc06c";
+
+  const keyword = searchParam || "Batman";
 
   useEffect(() => {
     console.log("Fetch running!");
@@ -16,7 +21,7 @@ export default function MoviesProvider({ children }: MoviesProviderProps) {
     const fetchMovies = async () => {
       try {
         const res = await fetch(
-          `https://www.omdbapi.com/?s=Batman&apikey=${KEY}`,
+          `https://www.omdbapi.com/?s=${keyword}&apikey=${KEY}`,
         );
 
         if (!res.ok) {
@@ -24,7 +29,7 @@ export default function MoviesProvider({ children }: MoviesProviderProps) {
         }
 
         const json = await res.json();
-        setFetchedMovies(json.Search);
+        setFetchedMovies(json.Search ?? []);
       } catch (e: unknown) {
         if (typeof e === "string") {
           console.log(e.toUpperCase());
@@ -35,7 +40,7 @@ export default function MoviesProvider({ children }: MoviesProviderProps) {
     };
 
     fetchMovies();
-  }, []);
+  }, [keyword]);
 
   return (
     <MoviesContext.Provider value={fetchedMovies}>
