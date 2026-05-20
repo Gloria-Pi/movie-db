@@ -1,0 +1,15 @@
+@reference "../../index.css";
+
+.Navbar {
+  @apply bg-amber-800 flex justify-around py-3;
+  .logo {
+    @apply w-10 cursor-pointer;
+  }
+  .navlink {
+    @apply text-gray-200 cursor-pointer font-semibold;
+  }
+
+  .navlink.active {
+    @apply text-amber-300;
+  }
+}

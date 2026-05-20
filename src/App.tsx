@@ -5,16 +5,17 @@
 // Lista “Top Rated”
 // Searchbar
 
+import { Outlet } from "react-router";
 import "./App.css";
-import Header from "./components/Header/Header";
+import Navbar from "./components/Navbar/Navbar";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   return (
     <>
-      <Header
-        title={"Movie Explorer"}
-        description={"Il miglior sito di consultazione per film e serie TV"}
-      />
+      <Navbar />
+      <Outlet />
+      <Footer />
     </>
   );
 }
