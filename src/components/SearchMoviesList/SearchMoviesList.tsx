@@ -6,17 +6,16 @@ import "./SearchMoviesList.css";
 import { useContext } from "react";
 
 export default function SearchMoviesList() {
-  const movieList = useContext(MoviesContext);
   const searchContext = useContext(SearchContext);
-
+  const movieList = useContext(MoviesContext);
   const favContext = useContext(FavContext);
-
-  if (!movieList) {
-    throw new Error("There's an error with the fetched movie list!");
-  }
 
   if (!searchContext) {
     throw new Error("There's an error with the param!");
+  }
+
+  if (!movieList) {
+    throw new Error("There's an error with the fetched movie list!");
   }
 
   if (!favContext) {
@@ -25,7 +24,7 @@ export default function SearchMoviesList() {
 
   const titleWord = searchContext.searchParam !== "" ? "Resulting" : "Trending";
 
-  const handleClick = (id: string) => {
+  const handleStarClick = (id: string) => {
     if (favContext.favIdList.includes(id)) {
       favContext.setFavIdList((prev) => prev.filter((prevId) => prevId !== id));
     } else {
@@ -54,7 +53,7 @@ export default function SearchMoviesList() {
                   title={movie.Title}
                   date={movie.Year}
                   id={movie.imdbID}
-                  handleClick={() => handleClick(movie.imdbID)}
+                  handleClick={() => handleStarClick(movie.imdbID)}
                 />
               );
             })}

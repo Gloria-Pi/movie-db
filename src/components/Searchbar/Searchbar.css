@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .Searchbar {
-  @apply flex mt-10 w-150 border rounded-2xl bg-gray-800;
+  @apply flex flex-col md:flex-row mt-10 w-[70%] border rounded-2xl bg-gray-800;
 
   input {
     @apply text-zinc-200 text-lg pl-5 w-150 rounded-2xl;

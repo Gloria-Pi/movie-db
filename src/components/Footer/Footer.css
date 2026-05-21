@@ -1,17 +1,24 @@
 @reference "../../index.css";
 
 .Footer {
-  @apply flex flex-col md:flex-row gap-3 items-center justify-around
-        w-full py-4 text-sm bg-slate-800 text-zinc-200/70
-        shrink-0 grow-0;
+  @apply mt-4;
 
-  .divisor {
-    @apply h-8 w-px bg-zinc-200/20;
+  .h-divisor {
+    @apply h-px w-[70vw] bg-zinc-200/20 mb-3 mx-auto;
   }
-  .footer-links {
-    @apply flex items-center gap-4;
-  }
-  .footer-link {
-    @apply hover:text-zinc-200 transition-all;
+
+  .footer-container {
+    @apply flex flex-col md:flex-row gap-3 items-center justify-around
+                w-full py-4 text-sm bg-slate-800 text-zinc-200/70
+                shrink-0 grow-0;
+    .v-divisor {
+      @apply h-8 w-px bg-zinc-200/20;
+    }
+    .footer-links {
+      @apply flex items-center gap-4;
+    }
+    .footer-link {
+      @apply hover:text-zinc-200 transition-all;
+    }
   }
 }

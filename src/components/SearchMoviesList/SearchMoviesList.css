@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .SearchMoviesList {
-  @apply bg-gray-800 flex flex-col mt-10;
+  @apply bg-gray-800 flex flex-col mt-10 mb-8;
 
   .SearchMoviesList_title {
     @apply text-zinc-200 text-3xl mb-5;

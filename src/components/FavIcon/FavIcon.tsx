@@ -11,12 +11,8 @@ export default function FavIcon({
   handleClick,
   className,
 }: FavIconType) {
-  const handleStarClick = () => {
-    handleClick();
-  };
-
   return (
-    <button onClick={handleStarClick} className={className}>
+    <button onClick={handleClick} className={className}>
       <StarIcon
         size={24}
         className="hover:text-amber-300 duration-150"
