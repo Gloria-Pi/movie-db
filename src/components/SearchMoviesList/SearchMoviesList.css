@@ -1,16 +1,16 @@
 @reference "../../index.css";
 
-.TMoviesList {
+.SearchMoviesList {
   @apply bg-gray-800 flex flex-col mt-10;
 
-  .TMoviesList_title {
+  .SearchMoviesList_title {
     @apply text-zinc-200 text-3xl mb-5;
   }
 
-  .TMoviesList_msg {
+  .SearchMoviesList_msg {
     @apply text-zinc-200 text-xl;
   }
-  .TMoviesList_list {
+  .SearchMoviesList_list {
     @apply grid gap-6;
     grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
     justify-content: center;

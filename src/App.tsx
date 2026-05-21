@@ -10,6 +10,7 @@ import Footer from "./components/Footer/Footer";
 import MoviesProvider from "./contexts/MoviesProvider";
 import { SearchContext } from "./contexts/SearchContext";
 import { useState } from "react";
+import { FavContextProvider } from "./contexts/FavProvider";
 
 function App() {
   const [searchParam, setSearchParam] = useState("");
@@ -20,7 +21,9 @@ function App() {
       <main className="Content">
         <SearchContext value={{ searchParam, setSearchParam }}>
           <MoviesProvider searchParam={searchParam}>
-            <Outlet />
+            <FavContextProvider>
+              <Outlet />
+            </FavContextProvider>
           </MoviesProvider>
         </SearchContext>
       </main>
