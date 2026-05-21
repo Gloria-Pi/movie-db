@@ -22,8 +22,8 @@ export default function Header({ title, description }: HeaderProps) {
   return (
     <header>
       <div className="Header">
-        <h1 className="title">{title}</h1>
-        <p className="description">{description}</p>
+        <h1 className="title layout-padding">{title}</h1>
+        <p className="description layout-padding">{description}</p>
         <Searchbar
           placeholder={"Cerca un film o una serie TV..."}
           buttonTxt={"Cerca"}

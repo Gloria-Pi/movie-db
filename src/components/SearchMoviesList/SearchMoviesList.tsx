@@ -5,7 +5,11 @@ import Card from "../Card/Card";
 import "./SearchMoviesList.css";
 import { useContext } from "react";
 
-export default function SearchMoviesList() {
+interface SearchMoviesListProps {
+  className: string;
+}
+
+export default function SearchMoviesList({ className }: SearchMoviesListProps) {
   const searchContext = useContext(SearchContext);
   const movieList = useContext(MoviesContext);
   const favContext = useContext(FavContext);
@@ -33,7 +37,7 @@ export default function SearchMoviesList() {
   };
 
   return (
-    <section className="SearchMoviesList">
+    <section className={`SearchMoviesList ${className}`}>
       <h2 className="SearchMoviesList_title">{titleWord} Movies List</h2>
       {movieList.length === 0 && (
         <p className="SearchMoviesList_msg">

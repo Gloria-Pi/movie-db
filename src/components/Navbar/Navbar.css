@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .Navbar {
-  @apply bg-amber-800 flex py-1.5 justify-around;
+  @apply bg-amber-800 flex py-1.5 justify-around z-10;
 
   .logo {
     @apply cursor-pointer mr-20;

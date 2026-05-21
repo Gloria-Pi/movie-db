@@ -2,11 +2,12 @@
 
 .Header {
   background-image: url("../../assets/movie-header.jpg");
-  @apply bg-gray-600 bg-blend-overlay
+  @apply bg-gray-700 bg-blend-overlay
           w-full h-[40vh] pt-[10vh] pb-[10vh];
 
   .title {
     @apply text-zinc-200 text-3xl font-bold;
+    /* text-shadow: #ffcc00 1px 0 10px; */
   }
 
   .description {

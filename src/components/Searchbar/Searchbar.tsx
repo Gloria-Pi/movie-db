@@ -1,3 +1,4 @@
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import "./Searchbar.css";
 import type SearchbarProps from "./Searchbar.models";
 
@@ -8,14 +9,16 @@ export default function Searchbar({
   handleChange,
 }: SearchbarProps) {
   return (
-    <div className="Searchbar">
+    <div className="Searchbar layout-padding">
       <input
+        className="Searchbar__input"
         name="searchbar"
         placeholder={placeholder}
         onChange={handleChange}
       />
-      <button type="button" onClick={handleClick}>
-        {buttonTxt}
+      <button className="Searchbar__button" type="button" onClick={handleClick}>
+        <p className="hidden md:block">{buttonTxt}</p>
+        <MagnifyingGlassIcon className="md:hidden" />
       </button>
     </div>
   );

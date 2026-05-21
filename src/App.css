@@ -11,3 +11,7 @@ body {
 .Content {
   @apply flex flex-col grow;
 }
+
+.layout-padding {
+  @apply ml-10;
+}

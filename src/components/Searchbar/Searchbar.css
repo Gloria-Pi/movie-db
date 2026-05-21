@@ -1,17 +1,15 @@
 @reference "../../index.css";
 
 .Searchbar {
-  @apply flex flex-col md:flex-row mt-10 w-[70%] border rounded-2xl bg-gray-800;
+  @apply flex flex-row justify-between mt-10 min-w-[20%] max-w-[70%] border rounded-3xl bg-gray-800;
 
-  input {
-    @apply text-zinc-200 text-lg pl-5 w-150 rounded-2xl;
+  .Searchbar__input {
+    @apply text-zinc-200 text-lg pl-5 w-150 py-2 rounded-2xl;
   }
 
-  button {
-    @apply text-zinc-200 bg-amber-700 py-2 px-6 rounded-3xl cursor-pointer transition-colors duration-200;
-  }
-
-  button:hover {
-    @apply bg-amber-900;
+  .Searchbar__button {
+    @apply text-zinc-200 bg-amber-700 py-2 px-6
+          rounded-3xl cursor-pointer transition-colors
+          duration-200 hover:bg-amber-900;
   }
 }

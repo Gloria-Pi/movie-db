@@ -8,7 +8,7 @@ export default function HomePage() {
         title={"Movie Explorer"}
         description={"Il miglior sito di consultazione per film e serie TV"}
       />
-      <SearchMoviesList />
+      <SearchMoviesList className="layout-padding" />
     </>
   );
 }
