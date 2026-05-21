@@ -7,12 +7,16 @@ type FavContextProviderProps = {
 };
 
 export const FavContextProvider = ({ children }: FavContextProviderProps) => {
-  const fetchedMovies = useContext(MoviesContext);
   const [favIdList, setFavIdList] = useState<string[]>([]);
+  const moviesContext = useContext(MoviesContext);
 
   const favMoviesList = useMemo(() => {
-    return fetchedMovies.filter((movie) => favIdList.includes(movie.imdbID));
-  }, [favIdList, fetchedMovies]);
+    if (!moviesContext) return [];
+
+    return moviesContext.movies.filter((movie) =>
+      favIdList.includes(movie.imdbID),
+    );
+  }, [favIdList, moviesContext]);
 
   return (
     <FavContext.Provider value={{ favMoviesList, favIdList, setFavIdList }}>

@@ -11,14 +11,14 @@ interface SearchMoviesListProps {
 
 export default function SearchMoviesList({ className }: SearchMoviesListProps) {
   const searchContext = useContext(SearchContext);
-  const movieList = useContext(MoviesContext);
+  const movieListContext = useContext(MoviesContext);
   const favContext = useContext(FavContext);
 
   if (!searchContext) {
     throw new Error("There's an error with the param!");
   }
 
-  if (!movieList) {
+  if (!movieListContext) {
     throw new Error("There's an error with the fetched movie list!");
   }
 
@@ -27,6 +27,8 @@ export default function SearchMoviesList({ className }: SearchMoviesListProps) {
   }
 
   const titleWord = searchContext.searchParam !== "" ? "Resulting" : "Trending";
+
+  const movieList = movieListContext.movies;
 
   const handleStarClick = (id: string) => {
     if (favContext.favIdList.includes(id)) {

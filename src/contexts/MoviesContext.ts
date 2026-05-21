@@ -5,7 +5,13 @@ export type MoviesProviderProps = {
   children: ReactNode;
 };
 
-export const MoviesContext = createContext<MovieType[]>([]);
+type MoviesContextType = {
+  movies: MovieType[];
+  loading: boolean;
+  error: string | null;
+};
+
+export const MoviesContext = createContext<MoviesContextType | null>(null);
 
 export type MovieType = {
   Title: string;
