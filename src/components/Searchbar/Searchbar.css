@@ -6,10 +6,4 @@
   .Searchbar__input {
     @apply text-zinc-200 text-lg pl-5 w-150 py-2 rounded-2xl;
   }
-
-  .Searchbar__button {
-    @apply text-zinc-200 bg-amber-700 py-2 px-6
-          rounded-3xl cursor-pointer transition-colors
-          duration-200 hover:bg-amber-900;
-  }
 }

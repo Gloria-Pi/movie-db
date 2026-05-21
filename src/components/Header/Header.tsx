@@ -5,10 +5,6 @@ import { useContext } from "react";
 import { SearchContext } from "../../contexts/SearchContext";
 
 export default function Header({ title, description }: HeaderProps) {
-  const handleSearch = () => {
-    console.log("Stai cercando!");
-  };
-
   const searchContext = useContext(SearchContext);
 
   if (!searchContext) return null;
@@ -26,9 +22,7 @@ export default function Header({ title, description }: HeaderProps) {
         <p className="description layout-padding">{description}</p>
         <Searchbar
           placeholder={"Cerca un film o una serie TV..."}
-          buttonTxt={"Cerca"}
           handleChange={handleChange}
-          handleClick={handleSearch}
         />
       </div>
     </header>
