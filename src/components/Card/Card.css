@@ -1,14 +1,16 @@
 @reference "../../index.css";
 
 .Card {
-  @apply w-50 flex flex-col justify-between cursor-pointer;
+  @apply w-50 flex flex-col justify-between cursor-pointer relative;
 
   .poster {
     @apply rounded-xl shadow-lg hover:shadow-amber-50 transition-all duration-200;
   }
 
-  .metadata {
+  .icon {
+    @apply absolute top-1 right-1;
   }
+
   .title {
     @apply text-zinc-200 font-bold mt-3 hover:text-amber-200 transition-all duration-200;
   }
