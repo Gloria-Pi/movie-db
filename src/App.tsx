@@ -13,7 +13,7 @@ import { useState } from "react";
 import { FavContextProvider } from "./contexts/FavProvider";
 
 function App() {
-  const [searchParam, setSearchParam] = useState("");
+  const [searchParam, setSearchParam] = useState("Batman");
 
   return (
     <div className="Layout">

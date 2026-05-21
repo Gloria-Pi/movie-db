@@ -11,9 +11,7 @@ export default function MoviesProvider({
 }: MoviesProviderProps) {
   const [fetchedMovies, setFetchedMovies] = useState<MovieType[]>([]);
 
-  const KEY = "7adcc06c";
-
-  const keyword = searchParam || "Batman";
+  const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
   useEffect(() => {
     console.log("Fetch running!");
@@ -21,7 +19,7 @@ export default function MoviesProvider({
     const fetchMovies = async () => {
       try {
         const res = await fetch(
-          `https://www.omdbapi.com/?s=${keyword}&apikey=${KEY}`,
+          `https://www.omdbapi.com/?s=${searchParam}&apikey=${API_KEY}`,
         );
 
         if (!res.ok) {
@@ -40,7 +38,7 @@ export default function MoviesProvider({
     };
 
     fetchMovies();
-  }, [keyword]);
+  }, [searchParam]);
 
   return (
     <MoviesContext.Provider value={fetchedMovies}>
