@@ -5,6 +5,7 @@ import MoviesPage from "../pages/MoviesPage";
 import SeriesPage from "../pages/SeriesPage";
 import AccountPage from "../pages/AccountPage";
 import HomePage from "../pages/HomePage";
+import FavouritesPage from "../pages/FavouritesPage";
 
 export const router = createBrowserRouter([
   {
@@ -16,6 +17,7 @@ export const router = createBrowserRouter([
       { path: "movies", Component: MoviesPage },
       { path: "series", Component: SeriesPage },
       { path: "user", Component: AccountPage },
+      { path: "favs", Component: FavouritesPage },
     ],
   },
   {

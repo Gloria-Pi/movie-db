@@ -1,15 +1,37 @@
 @reference "../../index.css";
 
 .Navbar {
-  @apply bg-amber-800 flex justify-around py-3;
+  @apply bg-amber-800 flex py-1.5 justify-around;
+
   .logo {
-    @apply w-10 cursor-pointer;
+    @apply cursor-pointer mr-20;
   }
+
+  .desktop-menu {
+    @apply hidden sm:flex py-3 gap-12;
+  }
+
+  .nav-button {
+    @apply sm:hidden cursor-pointer transition-all duration-150 text-zinc-200 hover:text-amber-300;
+  }
+
+  .mobile-menu {
+    @apply absolute top-[60px] left-0 w-full bg-gray-800 shadow-md py-4 flex-col items-start gap-2 px-5 text-sm sm:hidden;
+  }
+
   .navlink {
     @apply text-gray-200 cursor-pointer font-semibold;
   }
 
+  .navlink:hover {
+    @apply text-amber-300 duration-150 transition-all;
+  }
+
   .navlink.active {
+    @apply text-amber-300;
+  }
+
+  .active .star-icon {
     @apply text-amber-300;
   }
 }

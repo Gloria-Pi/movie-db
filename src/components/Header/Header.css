@@ -6,10 +6,10 @@
           w-screen h-[40vh] pt-[10vh] pb-[10vh];
 
   .title {
-    @apply text-zinc-100 text-3xl font-bold;
+    @apply text-zinc-200 text-3xl font-bold;
   }
 
   .description {
-    @apply text-zinc-100 text-xl font-semibold;
+    @apply text-zinc-200 text-xl font-semibold;
   }
 }
