@@ -1,5 +1,6 @@
+import type { MovieType } from "../../constants/constants";
 import { FavContext } from "../../contexts/FavContext";
-import { MoviesContext, type MovieType } from "../../contexts/MoviesContext";
+import { MoviesContext } from "../../contexts/MoviesContext";
 import { SearchContext } from "../../contexts/SearchContext";
 import Card from "../Card/Card";
 import "./SearchMoviesList.css";
@@ -40,29 +41,31 @@ export default function SearchMoviesList({ className }: SearchMoviesListProps) {
 
   return (
     <section className={`SearchMoviesList ${className}`}>
-      <h2 className="SearchMoviesList_title">{titleWord} Movies List</h2>
-      {movieList.length === 0 && (
-        <p className="SearchMoviesList_msg">
-          No movies called "{searchContext.searchParam}", sorry!
-          <br />
-          Hint: keep writing...
-        </p>
-      )}
-      <div className="SearchMoviesList_wrapper">
-        <div className="SearchMoviesList_list">
-          {movieList.length > 0 &&
-            movieList.map((movie: MovieType) => {
-              return (
-                <Card
-                  key={movie.imdbID}
-                  img={movie.Poster}
-                  title={movie.Title}
-                  date={movie.Year}
-                  id={movie.imdbID}
-                  handleClick={() => handleStarClick(movie.imdbID)}
-                />
-              );
-            })}
+      <div className="container">
+        <h2 className="SearchMoviesList_title">{titleWord} Movies List</h2>
+        {movieList.length === 0 && (
+          <p className="SearchMoviesList_msg">
+            No movies called "{searchContext.searchParam}", sorry!
+            <br />
+            Hint: keep writing...
+          </p>
+        )}
+        <div className="SearchMoviesList_wrapper">
+          <div className="SearchMoviesList_list">
+            {movieList.length > 0 &&
+              movieList.map((movie: MovieType) => {
+                return (
+                  <Card
+                    key={movie.imdbID}
+                    img={movie.Poster}
+                    title={movie.Title}
+                    date={movie.Year}
+                    id={movie.imdbID}
+                    handleClick={() => handleStarClick(movie.imdbID)}
+                  />
+                );
+              })}
+          </div>
         </div>
       </div>
     </section>

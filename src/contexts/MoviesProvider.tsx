@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
-import {
-  MoviesContext,
-  type MoviesProviderProps,
-  type MovieType,
-} from "./MoviesContext";
+import { useEffect, useState, type ReactNode } from "react";
+import { MoviesContext } from "./MoviesContext";
+import type { MovieDetailsType, MovieType } from "../constants/constants";
+
+type MoviesProviderProps = {
+  searchParam: string;
+  children: ReactNode;
+};
 
 export default function MoviesProvider({
   searchParam,
@@ -15,9 +17,13 @@ export default function MoviesProvider({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    console.log("Fetch running!");
+  const [fetchedDetails, setFetchedDetails] = useState<MovieDetailsType | null>(
+    null,
+  );
+  const [detailsError, setDetailsError] = useState<string | null>(null);
+  const [detailsLoading, setDetailsLoading] = useState(false);
 
+  useEffect(() => {
     const fetchMovies = async () => {
       setLoading(true);
       setError(null);
@@ -53,8 +59,53 @@ export default function MoviesProvider({
     fetchMovies();
   }, [searchParam, API_KEY]);
 
+  async function fetchMovieById(id: string): Promise<MovieDetailsType> {
+    setDetailsLoading(true);
+    setDetailsError(null);
+
+    try {
+      const res = await fetch(
+        `https://www.omdbapi.com/?i=${id}&apikey=${API_KEY}`,
+      );
+
+      if (!res.ok) {
+        throw new Error(`HTTP error: ${res.status}`);
+      }
+
+      const json = await res.json();
+
+      if (json.Response === "False") {
+        throw new Error(json.Error || "No movie details found");
+      }
+
+      setFetchedDetails(json);
+      return json;
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setDetailsError(err.message);
+      } else {
+        setDetailsError("Unknown error during details fetch!");
+      }
+
+      setFetchedDetails(null);
+      throw err;
+    } finally {
+      setDetailsLoading(false);
+    }
+  }
+
   return (
-    <MoviesContext.Provider value={{ movies: fetchedMovies, error, loading }}>
+    <MoviesContext.Provider
+      value={{
+        movies: fetchedMovies,
+        error,
+        loading,
+        fetchMovieById,
+        movieDetails: fetchedDetails,
+        detailsError,
+        detailsLoading,
+      }}
+    >
       {children}
     </MoviesContext.Provider>
   );

@@ -1,10 +1,15 @@
 @reference "../../index.css";
 
 .SearchMoviesList {
-  @apply bg-gray-800 flex flex-col mt-10 mb-8;
+  @apply min-h-screen bg-gray-800 text-white
+        px-6 py-10;
+
+  .container {
+    @apply flex flex-col;
+  }
 
   .SearchMoviesList_title {
-    @apply text-zinc-200 text-3xl mb-5;
+    @apply text-zinc-200 text-3xl mb-8;
   }
 
   .SearchMoviesList_msg {

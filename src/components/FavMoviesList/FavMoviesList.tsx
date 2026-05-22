@@ -1,8 +1,8 @@
 import { useContext } from "react";
 import { FavContext } from "../../contexts/FavContext";
 import Card from "../Card/Card";
-import type { MovieType } from "../../contexts/MoviesContext";
 import "./FavMoviesList.css";
+import type { MovieType } from "../../constants/constants";
 
 export default function FavMoviesList() {
   const favContext = useContext(FavContext);

@@ -1,0 +1,90 @@
+@reference "../../index.css";
+
+.DetailsPage {
+  @apply min-h-screen bg-gray-800 text-white
+        px-6 py-10;
+
+  .container {
+    @apply max-w-6xl mx-auto flex flex-col lg:flex-row gap-10;
+
+    /* Poster */
+    .posterWrapper {
+      @apply shrink-0;
+
+      .poster {
+        @apply w-full lg:w-[320px] rounded-2xl shadow-2xl;
+      }
+    }
+    /* Content */
+    .content {
+      @apply flex-1 space-y-6;
+
+      /* Header */
+      .header {
+      }
+
+      .title {
+        @apply text-4xl font-bold;
+      }
+
+      .subtitle {
+        @apply text-zinc-400 mt-1;
+      }
+    }
+    /* Genres */
+    .genres {
+      @apply flex flex-wrap gap-2;
+
+      .genre {
+        @apply px-3 py-1 bg-zinc-800 rounded-full text-sm;
+      }
+    }
+    /* Plot */
+    .plot {
+      @apply text-zinc-300 leading-relaxed;
+    }
+
+    /* Meta */
+    .metaGrid {
+      @apply grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-zinc-300;
+
+      span {
+        @apply text-zinc-500;
+      }
+    }
+
+    /* Stats */
+    .stats {
+      @apply flex flex-wrap gap-6 pt-4;
+
+      .statCard {
+        @apply bg-zinc-900 px-4 py-3 rounded-xl;
+
+        .label {
+          @apply text-zinc-400 text-xs;
+        }
+
+        .value {
+          @apply text-xl font-semibold;
+        }
+      }
+    }
+
+    /* Ratings */
+    .ratings {
+      @apply pt-6;
+
+      .ratingsTitle {
+        @apply text-xl font-semibold mb-3;
+      }
+
+      .ratingsList {
+        @apply space-y-2;
+
+        .ratingItem {
+          @apply flex justify-between bg-zinc-900 px-4 py-2 rounded-lg;
+        }
+      }
+    }
+  }
+}
