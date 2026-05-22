@@ -1,25 +1,58 @@
-import { useContext, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { FavContext } from "./FavContext";
-import { MoviesContext } from "./MoviesContext";
+import type { MovieType } from "../constants/constants";
 
 type FavContextProviderProps = {
   children: React.ReactNode;
 };
 
+const getStoredFavIds = () => {
+  const stored = localStorage.getItem("favIdList");
+  return stored ? JSON.parse(stored) : [];
+};
+
 export const FavContextProvider = ({ children }: FavContextProviderProps) => {
-  const [favIdList, setFavIdList] = useState<string[]>([]);
-  const moviesContext = useContext(MoviesContext);
+  const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
-  const favMoviesList = useMemo(() => {
-    if (!moviesContext) return [];
+  const [favIdList, setFavIdList] = useState<string[]>(getStoredFavIds);
+  const [favoriteMovies, setFavoriteMovies] = useState<MovieType[]>([]);
 
-    return moviesContext.movies.filter((movie) =>
-      favIdList.includes(movie.imdbID),
+  useEffect(() => {
+    localStorage.setItem("favIdList", JSON.stringify(favIdList));
+  }, [favIdList]);
+
+  const toggleFavorite = (id: string) => {
+    setFavIdList((prev) =>
+      prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id],
     );
-  }, [favIdList, moviesContext]);
+  };
+
+  // fetch favorite movies
+  useEffect(() => {
+    const fetchFavoriteMovies = async () => {
+      try {
+        const movies = await Promise.all(
+          favIdList.map(async (id) => {
+            const res = await fetch(
+              `https://www.omdbapi.com/?i=${id}&apikey=${API_KEY}`,
+            );
+
+            return res.json();
+          }),
+        );
+
+        setFavoriteMovies(movies);
+      } catch (error) {
+        console.error(error);
+        setFavoriteMovies([]);
+      }
+    };
+
+    fetchFavoriteMovies();
+  }, [favIdList, API_KEY]);
 
   return (
-    <FavContext.Provider value={{ favMoviesList, favIdList, setFavIdList }}>
+    <FavContext.Provider value={{ favoriteMovies, favIdList, toggleFavorite }}>
       {children}
     </FavContext.Provider>
   );

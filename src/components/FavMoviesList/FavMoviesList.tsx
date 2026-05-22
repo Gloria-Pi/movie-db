@@ -11,17 +11,13 @@ export default function FavMoviesList() {
     throw new Error("There's an error with the fav list!");
   }
 
-  const favMoviesList = favContext.favMoviesList;
-
-  const handleUnfavClick = (id: string) => {
-    favContext.setFavIdList((prev) => prev.filter((prevId) => prevId !== id));
-  };
+  const { favoriteMovies, toggleFavorite } = favContext;
 
   return (
     <section className="FavMoviesList">
       <div className="FavMoviesList_wrapper">
         <h2 className="FavMoviesList_title">Favourite Movies List</h2>
-        {favMoviesList.length === 0 && (
+        {favoriteMovies.length === 0 && (
           <p className="FavMoviesList_msg">
             You haven't added any movies to your favourite list, yet.
             <br />
@@ -30,8 +26,8 @@ export default function FavMoviesList() {
           </p>
         )}
         <div className="FavMoviesList_list">
-          {favMoviesList.length > 0 &&
-            favMoviesList.map((movie: MovieType) => {
+          {favoriteMovies.length > 0 &&
+            favoriteMovies.map((movie: MovieType) => {
               return (
                 <Card
                   key={movie.imdbID}
@@ -39,7 +35,7 @@ export default function FavMoviesList() {
                   title={movie.Title}
                   date={movie.Year}
                   id={movie.imdbID}
-                  handleClick={() => handleUnfavClick(movie.imdbID)}
+                  handleClick={() => toggleFavorite(movie.imdbID)}
                 />
               );
             })}

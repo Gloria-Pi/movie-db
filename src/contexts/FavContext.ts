@@ -1,10 +1,10 @@
 import { createContext } from "react";
-import type { MovieType } from "./MoviesContext";
+import type { MovieType } from "../constants/constants";
 
 export type FavContextType = {
-  favMoviesList: MovieType[];
+  favoriteMovies: MovieType[];
   favIdList: string[];
-  setFavIdList: React.Dispatch<React.SetStateAction<string[]>>;
+  toggleFavorite: (id: string) => void;
 };
 
 export const FavContext = createContext<FavContextType | null>(null);
