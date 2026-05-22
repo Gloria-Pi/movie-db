@@ -3,20 +3,22 @@
 .Card {
   @apply w-50 flex flex-col cursor-pointer relative;
 
-  .poster {
-    @apply rounded-xl shadow-md hover:shadow-zinc-400 transition-all duration-200 mb-1;
-  }
-
   .icon {
     @apply absolute top-1 right-1;
   }
 
-  .title {
-    @apply text-zinc-200 font-bold mt-3 hover:text-amber-200
-            transition-all duration-200;
-  }
+  .Card__wrapper {
+    .poster {
+      @apply rounded-xl shadow-md hover:shadow-zinc-400 transition-all duration-200 mb-1;
+    }
 
-  .date {
-    @apply text-zinc-200 font-thin text-sm mb-1.5;
+    .title {
+      @apply text-zinc-200 font-bold mt-3 hover:text-amber-200
+            transition-all duration-200;
+    }
+
+    .date {
+      @apply text-zinc-200 font-thin text-sm mb-1.5;
+    }
   }
 }

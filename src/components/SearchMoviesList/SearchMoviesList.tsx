@@ -43,6 +43,7 @@ export default function SearchMoviesList({ className }: SearchMoviesListProps) {
     <section className={`SearchMoviesList ${className}`}>
       <div className="container">
         <h2 className="SearchMoviesList_title">{titleWord} Movies List</h2>
+
         {movieList.length === 0 && (
           <p className="SearchMoviesList_msg">
             No movies called "{searchContext.searchParam}", sorry!
@@ -50,22 +51,33 @@ export default function SearchMoviesList({ className }: SearchMoviesListProps) {
             Hint: keep writing...
           </p>
         )}
+
         <div className="SearchMoviesList_wrapper">
-          <div className="SearchMoviesList_list">
-            {movieList.length > 0 &&
-              movieList.map((movie: MovieType) => {
-                return (
-                  <Card
-                    key={movie.imdbID}
-                    img={movie.Poster}
-                    title={movie.Title}
-                    date={movie.Year}
-                    id={movie.imdbID}
-                    handleClick={() => handleStarClick(movie.imdbID)}
-                  />
-                );
-              })}
-          </div>
+          {movieListContext.loading && <p>Loading.......</p>}
+
+          {!movieListContext.loading && movieListContext.error && (
+            <p>Error: {movieListContext.error}</p>
+          )}
+
+          {!movieListContext.loading &&
+            !movieListContext.error &&
+            movieList && (
+              <div className="SearchMoviesList_list">
+                {movieList.length > 0 &&
+                  movieList.map((movie: MovieType) => {
+                    return (
+                      <Card
+                        key={movie.imdbID}
+                        img={movie.Poster}
+                        title={movie.Title}
+                        date={movie.Year}
+                        id={movie.imdbID}
+                        handleClick={() => handleStarClick(movie.imdbID)}
+                      />
+                    );
+                  })}
+              </div>
+            )}
         </div>
       </div>
     </section>

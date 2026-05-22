@@ -1,18 +1,22 @@
 @reference "../../index.css";
 
 .FavMoviesList {
-  @apply bg-gray-800 flex flex-col mt-10 mb-8;
+  @apply bg-gray-800 text-white min-h-screen px-6 py-10;
 
-  .FavMoviesList_title {
-    @apply text-zinc-200 text-3xl mb-5;
-  }
+  .FavMoviesList_wrapper {
+    @apply max-w-6xl mx-auto flex flex-col gap-10;
 
-  .FavMoviesList_msg {
-    @apply text-zinc-200 text-xl;
-  }
-  .FavMoviesList_list {
-    @apply grid gap-6;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
-    justify-content: center;
+    .FavMoviesList_title {
+      @apply text-zinc-200 text-3xl mb-5;
+    }
+
+    .FavMoviesList_msg {
+      @apply text-zinc-200;
+    }
+    .FavMoviesList_list {
+      @apply grid gap-6;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
+      justify-content: center;
+    }
   }
 }

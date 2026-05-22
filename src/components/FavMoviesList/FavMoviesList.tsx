@@ -19,16 +19,16 @@ export default function FavMoviesList() {
 
   return (
     <section className="FavMoviesList">
-      <h2 className="FavMoviesList_title">Favourite Movies List</h2>
-      {favMoviesList.length === 0 && (
-        <p className="FavMoviesList_msg">
-          You haven't added any movies to your favourite list, yet.
-          <br />
-          Hint: click the star near the movie poster to add it to your
-          favourites!
-        </p>
-      )}
       <div className="FavMoviesList_wrapper">
+        <h2 className="FavMoviesList_title">Favourite Movies List</h2>
+        {favMoviesList.length === 0 && (
+          <p className="FavMoviesList_msg">
+            You haven't added any movies to your favourite list, yet.
+            <br />
+            Hint: click the star near the movie poster to add it to your
+            favourites!
+          </p>
+        )}
         <div className="FavMoviesList_list">
           {favMoviesList.length > 0 &&
             favMoviesList.map((movie: MovieType) => {
